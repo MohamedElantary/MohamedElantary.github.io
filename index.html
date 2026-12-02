@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Osama Al-Antary | Back-End Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bgDark: '#09090B',
+                        cardDark: '#121215',
+                        borderDark: '#27272A',
+                        accentEmerald: '#10B981',
+                        accentBlue: '#3B82F6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090B;
+            color: #F4F4F5;
+        }
+        .bento-card {
+            background: linear-gradient(145deg, #141418 0%, #0F0F12 100%);
+            border: 1px solid #27272A;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .bento-card:hover {
+            border-color: #3F3F46;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -15px rgba(16, 185, 129, 0.15);
+        }
+        .code-scroll::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-bgDark/80 border-b border-borderDark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-mono text-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-zinc-400">~/mohamed-osama</span>
+                <span class="text-emerald-400 font-semibold">$</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-zinc-400">
+                <a href="#projects" class="hover:text-white transition">Projects</a>
+                <a href="#stack" class="hover:text-white transition">Tech Stack</a>
+                <a href="https://drive.google.com/file/d/1_JGFGVXAIIwgAgmtX8xrZuar8P7WW8r2/view?usp=drivesdk" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-medium border border-zinc-700 transition flex items-center gap-2">
+                    <i class="fa-regular fa-file-pdf text-emerald-400"></i> Resume
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+
+        <!-- ROW 1: Hero & Quick API Profile -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Left Hero Card (7 cols) -->
+            <div class="lg:col-span-7 bento-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Available for Back-End Engineering Roles
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+                        Mohamed Osama Al-Antary
+                    </h1>
+                    <h2 class="text-lg sm:text-xl font-mono text-emerald-400 mb-4">
+                        Back-End Software Engineer (Laravel &amp; Java)
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed text-sm sm:text-base">
+                        Backend developer specializing in building scalable web architectures, real-time systems, and secure RESTful APIs using <span class="text-zinc-200 font-medium">PHP/Laravel</span> and <span class="text-zinc-200 font-medium">Java</span>. Focused on clean code, service-layer architecture, relational database optimization, and automated Feature/Unit testing.
+                    </p>
+                </div>
+
+                <!-- Action Links -->
+                <div class="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-borderDark/70">
+                    <a href="https://github.com/ah3362676-art" target="_blank" class="px-4 py-2.5 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition flex items-center gap-2">
+                        <i class="fa-brands fa-github text-base"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/mohamed-osama-ba91903b3" target="_blank" class="px-4 py-2.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 text-white font-medium text-sm border border-zinc-700 transition flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-blue-400 text-base"></i> LinkedIn
+                    </a>
+                    <button onclick="copyEmail()" id="emailBtn" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-mono text-xs sm:text-sm border border-zinc-800 transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-regular fa-copy text-emerald-400"></i>
+                        <span id="emailText">ah3362676@gmail.com</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right JSON Endpoint Card (5 cols) -->
+            <div class="lg:col-span-5 bento-card rounded-2xl p-6 flex flex-col justify-between font-mono text-xs">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-borderDark">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">GET</span>
+                        <span class="text-zinc-300">/api/v1/developer</span>
+                    </div>
+                    <span class="text-emerald-400">200 OK</span>
+                </div>
+                <pre class="text-zinc-300 overflow-x-auto code-scroll leading-relaxed"><code>{
+  <span class="text-blue-400">"name"</span>: <span class="text-emerald-300">"Mohamed Osama Al-Antary"</span>,
+  <span class="text-blue-400">"location"</span>: <span class="text-emerald-300">"El-Mahalla El-Kubra, Egypt"</span>,
+  <span class="text-blue-400">"core_stack"</span>: [
+    <span class="text-amber-300">"PHP 8.2 / Laravel 12"</span>,
+    <span class="text-amber-300">"Java / Spring Boot"</span>,
+    <span class="text-amber-300">"MySQL / REST APIs"</span>
+  ],
+  <span class="text-blue-400">"architecture"</span>: [
+    <span class="text-emerald-300">"Service &amp; Repository Pattern"</span>,
+    <span class="text-emerald-300">"Real-Time WebSockets (Reverb)"</span>,
+    <span class="text-emerald-300">"RBAC &amp; Payment Gateways"</span>
+  ],
+  <span class="text-blue-400">"status"</span>: <span class="text-emerald-300">"Open to work"</span>
+}</code></pre>
+                <div class="mt-4 pt-3 border-t border-borderDark flex justify-between text-zinc-500 text-[11px]">
+                    <span>Response time: 14ms</span>
+                    <span>Content-Type: application/json</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Tech Stack Grid -->
+        <section id="stack" class="bento-card rounded-2xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-emerald-400"></i> Technical Arsenal
+                </h3>
+                <span class="text-xs font-mono text-zinc-500">Backend &bull; Architecture &bull; Tools</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/80">
+                    <div class="text-xs font-mono text-emerald-400 mb-2">01. BACK-END</div>
+                    <p class="text-zinc-200 font-medium leading-relaxed">PHP 8.2, Laravel 12, Java, OOP, MVC, Service Layer, Repository Pattern</p>
+                </div>
+                <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/80">
+                    <div class="text-xs font-mono text-blue-400 mb-2">02. REAL-TIME &amp; APIS</div>
+                    <p class="text-zinc-200 font-medium leading-relaxed">RESTful APIs, Laravel Reverb, Pusher WebSockets, Sanctum, Paymob API</p>
+                </div>
+                <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/80">
+                    <div class="text-xs font-mono text-purple-400 mb-2">03. DATABASE &amp; DEVOPS</div>
+                    <p class="text-zinc-200 font-medium leading-relaxed">MySQL, Schema Design, Query Optimization, Docker, Git, GitHub</p>
+                </div>
+                <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/80">
+                    <div class="text-xs font-mono text-amber-400 mb-2">04. QUALITY &amp; FRONTEND</div>
+                    <p class="text-zinc-200 font-medium leading-relaxed">Feature &amp; Unit Testing, Postman, Tailwind CSS, Alpine.js, AJAX</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 3: Featured Project (WASL) -->
+        <section id="projects" class="space-y-6">
+            <div class="flex items-center justify-between pt-2">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2.5">
+                    <i class="fa-solid fa-code-branch text-emerald-400"></i> Featured Engineering Projects
+                </h3>
+                <span class="text-xs font-mono text-zinc-400">Click any project to inspect details &amp; screens</span>
+            </div>
+
+            <!-- WASL Flagship Card -->
+            <div class="bento-card rounded-2xl p-6 sm:p-8 border-emerald-500/30">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-borderDark">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs font-semibold border border-emerald-500/20">FLAGSHIP PROJECT</span>
+                            <span class="text-xs font-mono text-zinc-400">Laravel 12 &bull; PHP 8.2 &bull; Laravel Reverb &bull; Docker</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Wasl – Smart Carpooling &amp; Ride-Sharing Platform</h4>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="openProjectModal('wasl')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/10">
+                            <i class="fa-solid fa-expand"></i> Open Full Case Study &amp; 15 Screens
+                        </button>
+                        <a href="https://github.com/ah3362676-art/ride-booking-system" target="_blank" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-xs sm:text-sm border border-zinc-700 transition flex items-center gap-2">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Main Grid inside WASL -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6">
+                    
+                    <!-- Left Column: Backend Engineering Summary (5 cols) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4 text-sm text-zinc-300 leading-relaxed">
+                            <p>
+                                A modern carpooling platform designed to connect passengers with nearby drivers, simplifying daily commuting by allowing users to share rides through a seamless dual-role experience.
+                            </p>
+                            <ul class="space-y-3 text-zinc-400">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-location-crosshairs text-emerald-400 mt-1"></i>
+                                    <span><strong class="text-zinc-200">Intelligent Ride-Matching:</strong> Uses the <span class="text-emerald-300 font-mono text-xs">Haversine Formula</span> to calculate geographical distances and match passengers with compatible nearby drivers.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-bolt text-emerald-400 mt-1"></i>
+                                    <span><strong class="text-zinc-200">Real-Time Broadcasting:</strong> Powered by <span class="text-emerald-300 font-mono text-xs">Laravel Reverb</span> for instant updates on ride requests and booking activities without page reloads.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-shield-halved text-emerald-400 mt-1"></i>
+                                    <span><strong class="text-zinc-200">Booking Integrity &amp; RBAC:</strong> Stateful booking management preventing duplicate bookings, backed by service-layer architecture and role-based access control.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Tech Pills -->
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-800">
+                            <span class="px-2.5 py-1 rounded bg-zinc-800/90 text-zinc-300 font-mono text-xs">Laravel 12</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-800/90 text-zinc-300 font-mono text-xs">PHP 8.2</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-800/90 text-zinc-300 font-mono text-xs">MySQL</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-800/90 text-zinc-300 font-mono text-xs">Laravel Breeze</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-800/90 text-zinc-300 font-mono text-xs">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-800/90 text-zinc-300 font-mono text-xs">Docker</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-800/90 text-zinc-300 font-mono text-xs">Laravel Reverb</span>
+                            <span class="px-2.5 py-1 rounded bg-zinc-800/90 text-zinc-300 font-mono text-xs">Haversine Formula</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Video Demo & Working Thumbnails (7 cols) -->
+                    <div class="lg:col-span-7 bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-film text-emerald-400"></i> SYSTEM WALKTHROUGH DEMO</span>
+                            <button onclick="openProjectModal('wasl')" class="text-emerald-400 hover:underline cursor-pointer">View Large Gallery &nearr;</button>
+                        </div>
+
+                        <!-- Video Player -->
+                        <div class="rounded-lg overflow-hidden border border-zinc-800 bg-black">
+                            <video class="w-full max-h-[260px] object-contain" controls preload="metadata">
+                                <source src="assets/wasl-demo.mp4.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+
+                        <!-- Scrollable Screenshots Strip -->
+                        <div>
+                            <div class="text-[11px] font-mono text-zinc-400 mb-2 flex justify-between">
+                                <span>END-TO-END USER FLOW (CLICK ANY SCREEN TO VIEW)</span>
+                                <span class="text-emerald-400">15 Screens &rarr;</span>
+                            </div>
+                            <div id="waslThumbnails" class="flex gap-3 overflow-x-auto pb-2 code-scroll">
+                                <!-- Thumbnails injected automatically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 4: Other Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Project 2: E-Commerce Management System -->
+                <div class="bento-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </span>
+                            <a href="https://github.com/ah3362676-art/E-Commerce-" target="_blank" class="text-zinc-400 hover:text-white transition text-sm" title="GitHub Repository">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </a>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">E-Commerce Management System</h4>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-5">
+                            Scalable multi-role e-commerce backend built with <strong class="text-zinc-200">Repository Pattern</strong>, RBAC dashboards, Sanctum REST APIs, Pusher live order tracking, and automated tests.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-borderDark/70 font-mono text-[11px] text-zinc-300">
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">Laravel 11</span>
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">Sanctum</span>
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">Pusher</span>
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">PHPUnit</span>
+                        </div>
+                        <button onclick="openProjectModal('ecommerce')" class="w-full py-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 font-mono text-xs border border-zinc-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>View Project Details</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-blue-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: SmartHire-AI -->
+                <div class="bento-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                                <i class="fa-solid fa-brain"></i>
+                            </span>
+                            <a href="https://github.com/ah3362676-art/SmartHire-AI" target="_blank" class="text-zinc-400 hover:text-white transition text-sm" title="GitHub Repository">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </a>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">SmartHire-AI Recruitment</h4>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-5">
+                            AI-powered hiring platform featuring recruiter &amp; candidate authorization workflows, optimized relational MySQL schema, and SPA-like interactivity using Alpine.js.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-borderDark/70 font-mono text-[11px] text-zinc-300">
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">Laravel 11</span>
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">MySQL</span>
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">Alpine.js</span>
+                        </div>
+                        <button onclick="openProjectModal('smarthire')" class="w-full py-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 font-mono text-xs border border-zinc-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>View Project Details</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-purple-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4: Java Clinic Booking System (In Progress) -->
+                <div class="bento-card rounded-2xl p-6 flex flex-col justify-between border-amber-500/30">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                <i class="fa-brands fa-java text-lg"></i>
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-mono text-[11px] border border-amber-500/30">
+                                In Progress
+                            </span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Clinic Appointment System (Java)</h4>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-5">
+                            Enterprise healthcare booking backend handling doctor schedules, patient appointments, conflict detection, and role-based clinic administration.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-borderDark/70 font-mono text-[11px] text-zinc-300">
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">Java</span>
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">Spring Boot</span>
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">MySQL</span>
+                            <span class="px-2 py-0.5 rounded bg-zinc-800/90">REST API</span>
+                        </div>
+                        <button onclick="openProjectModal('clinic')" class="w-full py-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 font-mono text-xs border border-zinc-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>View Architecture Plan</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-amber-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="pt-8 pb-6 border-t border-borderDark flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 font-mono gap-4">
+            <span>&copy; 2026 Mohamed Osama Al-Antary. Built for Back-End Engineering.</span>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/ah3362676-art/laravel-job-board" target="_blank" class="hover:text-emerald-400 transition">Laravel Job Board Repo &nearr;</a>
+                <a href="mailto:ah3362676@gmail.com" class="hover:text-emerald-400 transition">Contact</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- PROJECT CASE STUDY MODAL (Wide 6xl layout for large crisp screenshots) -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="closeProjectModal()">
+        <div class="relative max-w-6xl w-full bg-zinc-900 border border-zinc-700 rounded-2xl overflow-hidden shadow-2xl my-auto" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950">
+                <div>
+                    <span id="modalBadge" class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider"></span>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white mt-0.5"></h3>
+                </div>
+                <button onclick="closeProjectModal()" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-red-500/20 hover:text-red-400 text-zinc-400 flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modalBody" class="p-6 sm:p-8 max-h-[78vh] overflow-y-auto code-scroll space-y-8 text-sm text-zinc-300">
+                <!-- Content injected dynamically -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div id="modalFooter" class="px-6 py-4 border-t border-zinc-800 bg-zinc-950 flex flex-wrap items-center justify-between gap-4">
+                <!-- Links injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN IMAGE LIGHTBOX MODAL -->
+    <div id="lightboxModal" class="fixed inset-0 z-[60] hidden bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-6xl w-full bg-zinc-900 border border-zinc-700 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800 bg-zinc-950">
+                <span id="lightboxCaption" class="font-mono text-xs sm:text-sm text-emerald-400 font-semibold"></span>
+                <div class="flex items-center gap-2">
+                    <button onclick="navigateLightbox(-1)" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-mono cursor-pointer">&larr; Prev</button>
+                    <button onclick="navigateLightbox(1)" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-mono cursor-pointer">Next &rarr;</button>
+                    <button onclick="closeLightbox()" class="ml-2 px-3.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs font-mono cursor-pointer">Close (ESC)</button>
+                </div>
+            </div>
+            <div class="p-4 bg-black flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="Wasl Screenshot" class="max-h-[82vh] w-auto object-contain rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Exact filenames matching your folder
+        const waslScreens = [
+            { file: "wasl-1.jpg", title: "01. Landing Page" },
+            { file: "wassl-2.jpg", title: "02. Registration" },
+            { file: "wassl-3.jpg", title: "03. Login" },
+            { file: "wassl-4.jpg", title: "04. Rider Dashboard" },
+            { file: "wassl-5.jpg", title: "05. Driver Dashboard" },
+            { file: "wassl-6.jpg", title: "06. Map Location Picker" },
+            { file: "wassl-7.jpg", title: "07. Create Trip Request" },
+            { file: "wassl-8.jpg", title: "08. Trip Request Details" },
+            { file: "wassl-9.jpg", title: "09. My Vehicles" },
+            { file: "wassl-10.jpg", title: "10. Create New Trip" },
+            { file: "wassl-11.jpg", title: "11. My Trips & Live Match Notification" },
+            { file: "wassl-12.jpg", title: "12. Suggested Matches & Compatibility" },
+            { file: "wassl-13.jpg", title: "13. Payment Selection (Card & Wallet)" },
+            { file: "wassl-14.jpg", title: "14. Real-Time Trip Chat" },
+            { file: "wassl-15.jpg", title: "15. Paymob Payment Gateway Checkout" }
+        ];
+
+        let currentSlideIndex = 0;
+
+        // Render thumbnails strip on main card
+        const thumbContainer = document.getElementById("waslThumbnails");
+        waslScreens.forEach((screen, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "group relative flex-shrink-0 w-44 rounded-lg overflow-hidden border border-zinc-800 hover:border-emerald-400 transition text-left bg-zinc-950 cursor-pointer";
+            btn.onclick = () => openLightbox(idx);
+            btn.innerHTML = `
+                <img src="assets/${screen.file}" alt="${screen.title}" class="w-full h-24 object-cover group-hover:scale-105 transition duration-300">
+                <div class="p-2 text-[11px] font-mono text-zinc-300 truncate group-hover:text-emerald-400">${screen.title}</div>
+            `;
+            thumbContainer.appendChild(btn);
+        });
+
+        // Detailed Project Case Studies Data (Using your full Wasl Description + Large 2-Column Gallery)
+        const projectsData = {
+            wasl: {
+                badge: "Flagship Project • Laravel 12 • Real-Time & Geospatial",
+                title: "Wasl – Smart Carpooling & Ride-Sharing Platform",
+                github: "https://github.com/ah3362676-art/ride-booking-system",
+                tech: ["Laravel 12", "PHP 8.2", "MySQL", "Laravel Breeze", "Tailwind CSS", "Docker", "Laravel Reverb", "Laravel Broadcasting", "Haversine Formula", "RESTful API Architecture"],
+                renderBody: () => `
+                    <div class="space-y-8">
+                        <!-- Full Walkthrough Video -->
+                        <div class="space-y-2">
+                            <div class="text-xs font-mono text-emerald-400 uppercase flex items-center gap-2">
+                                <i class="fa-solid fa-play-circle"></i> Full End-to-End Video Walkthrough
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-zinc-800 bg-black">
+                                <video class="w-full max-h-[420px] object-contain" controls>
+                                    <source src="assets/wasl-demo.mp4.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+
+                        <!-- Your Complete Project Description -->
+                        <div class="p-6 rounded-2xl bg-zinc-950/90 border border-zinc-800 space-y-4">
+                            <h4 class="font-mono text-xs text-emerald-400 uppercase tracking-wider">Project Overview &amp; System Architecture</h4>
+                            <div class="space-y-3 text-zinc-300 text-sm leading-relaxed">
+                                <p>
+                                    <strong>Wasl</strong> is a modern carpooling platform designed to connect passengers with nearby drivers, making transportation more accessible, convenient, and cost-effective. The platform aims to simplify daily commuting by allowing users to share rides instead of relying entirely on traditional transportation services.
+                                </p>
+                                <p>
+                                    Wasl provides a seamless experience for both passengers and drivers. Passengers can create accounts, specify their pickup and destination locations, and submit ride requests. Drivers can discover nearby ride requests, review available trips, and accept suitable requests based on their geographical location and route compatibility.
+                                </p>
+                                <p>
+                                    One of the core features of Wasl is its <strong>intelligent ride-matching system</strong>, which uses the <span class="text-emerald-400 font-mono">Haversine Formula</span> to calculate geographical distances and identify suitable drivers for passenger requests. This helps improve the matching process by considering the proximity between passengers and available drivers.
+                                </p>
+                                <p>
+                                    The platform also includes a <strong>booking management system</strong> that handles ride requests, booking creation, and booking status updates while preventing duplicate bookings and maintaining data consistency.
+                                </p>
+                                <p>
+                                    To provide a more interactive user experience, Wasl incorporates real-time communication and notification capabilities through <span class="text-emerald-400 font-mono">Laravel Broadcasting</span> and <span class="text-emerald-400 font-mono">Laravel Reverb</span>. This allows users to receive instant updates about ride requests and booking activities without needing to refresh the page.
+                                </p>
+                                <p>
+                                    Wasl is built with a focus on clean code, maintainable architecture, security, and efficient database management. It uses Laravel's authentication system, role-based access control, and structured backend services to organize application logic and manage communication between different system components.
+                                </p>
+                                <p>
+                                    The project demonstrates practical backend development concepts, including <strong>RESTful architecture, database relationships, authentication, authorization, geographical calculations, service-layer architecture, and real-time event broadcasting</strong>—bringing passengers and drivers together through a reliable and user-friendly platform.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- LARGE SCREENSHOTS GALLERY (2 Large Cards per Row) -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-mono text-sm text-emerald-400 uppercase font-semibold">
+                                    <i class="fa-solid fa-images mr-1.5"></i> System Interfaces &amp; User Flow (15 Screens)
+                                </h4>
+                                <span class="text-xs font-mono text-zinc-400">Click any image for fullscreen zoom</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                ${waslScreens.map((s, i) => `
+                                    <div onclick="openLightbox(${i})" class="group rounded-xl overflow-hidden border border-zinc-800 hover:border-emerald-400 bg-zinc-950 transition cursor-pointer shadow-md">
+                                        <div class="relative overflow-hidden bg-black aspect-video flex items-center justify-center">
+                                            <img src="assets/${s.file}" alt="${s.title}" class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-300">
+                                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-sm text-emerald-400 font-mono text-xs opacity-0 group-hover:opacity-100 transition">
+                                                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Fullscreen
+                                            </span>
+                                        </div>
+                                        <div class="px-4 py-3 border-t border-zinc-800/80 flex items-center justify-between">
+                                            <span class="font-mono text-xs sm:text-sm text-zinc-200 font-medium group-hover:text-emerald-400 transition">${s.title}</span>
+                                            <span class="text-[11px] font-mono text-zinc-500">#${String(i + 1).padStart(2, '0')}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            ecommerce: {
+                badge: "Enterprise Backend & Repository Pattern",
+                title: "E-Commerce Management System",
+                github: "https://github.com/ah3362676-art/E-Commerce-",
+                tech: ["PHP", "Laravel 11+", "MySQL", "Repository Pattern", "Laravel Sanctum", "Pusher", "Alpine.js", "PHPUnit"],
+                renderBody: () => `
+                    <div class="space-y-4">
+                        <p class="text-zinc-300 leading-relaxed">
+                            A complete, scalable e-commerce backend engineered with strict separation of concerns using the <strong>Repository Design Pattern</strong> and Role-Based Access Control (RBAC).
+                        </p>
+                        <div class="p-5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                            <h4 class="font-mono text-xs text-blue-400 uppercase">Key Backend Contributions</h4>
+                            <ul class="space-y-2 text-zinc-300 text-xs sm:text-sm leading-relaxed list-disc pl-4">
+                                <li><strong>Repository Architecture:</strong> Decoupled business logic and database queries from controllers for clean, testable, and maintainable code.</li>
+                                <li><strong>RESTful APIs with Sanctum:</strong> Built token-authenticated endpoints for mobile/external cart and checkout integrations.</li>
+                                <li><strong>Real-Time Order Tracking:</strong> Integrated Pusher WebSockets to broadcast live order status changes to customers and admins.</li>
+                                <li><strong>Automated Testing:</strong> Wrote Feature and Unit tests covering authentication, cart workflows, and checkout integrity.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            smarthire: {
+                badge: "Recruitment Platform & Relational Schema",
+                title: "SmartHire-AI — Recruitment & Hiring Platform",
+                github: "https://github.com/ah3362676-art/SmartHire-AI",
+                tech: ["PHP", "Laravel 11+", "MySQL", "Alpine.js", "Tailwind CSS", "RBAC"],
+                renderBody: () => `
+                    <div class="space-y-4">
+                        <p class="text-zinc-300 leading-relaxed">
+                            An AI-assisted hiring platform connecting recruiters and candidates with streamlined job posting, filtering, and application tracking workflows.
+                        </p>
+                        <div class="p-5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                            <h4 class="font-mono text-xs text-purple-400 uppercase">Key Backend Contributions</h4>
+                            <ul class="space-y-2 text-zinc-300 text-xs sm:text-sm leading-relaxed list-disc pl-4">
+                                <li><strong>Multi-Role Authorization:</strong> Separate secure workflows and policies for Recruiters managing pipelines and Candidates tracking applications.</li>
+                                <li><strong>Relational MySQL Modeling:</strong> Optimized indexing and foreign-key relationships across jobs, companies, skills, and applicant profiles.</li>
+                                <li><strong>Reactive UI without Heavy Overhead:</strong> Combined Laravel Blade with Alpine.js for fast, SPA-like filtering and state updates.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            clinic: {
+                badge: "In Progress • Java Enterprise Backend",
+                title: "Clinic Appointment & Scheduling System (Java)",
+                github: "https://github.com/ah3362676-art",
+                tech: ["Java", "Spring Boot", "Spring Security", "JPA / Hibernate", "MySQL", "REST API"],
+                renderBody: () => `
+                    <div class="space-y-4">
+                        <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono">
+                            Status: Active Development — Core booking &amp; scheduling APIs under implementation.
+                        </div>
+                        <p class="text-zinc-300 leading-relaxed">
+                            A multi-clinic healthcare appointment system built with Java and Spring Boot to manage doctor availability slots, patient bookings, and medical administration.
+                        </p>
+                        <div class="p-5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                            <h4 class="font-mono text-xs text-amber-400 uppercase">Planned &amp; Implemented Modules</h4>
+                            <ul class="space-y-2 text-zinc-300 text-xs sm:text-sm leading-relaxed list-disc pl-4">
+                                <li><strong>Slot Conflict Prevention:</strong> Transactional booking validation preventing overlapping doctor appointments.</li>
+                                <li><strong>Layered Spring Architecture:</strong> Controller &rarr; Service &rarr; Repository (Spring Data JPA) with DTO validation.</li>
+                                <li><strong>Role-Based Security:</strong> JWT/Spring Security access control for Admins, Doctors, Receptionists, and Patients.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function openProjectModal(key) {
+            const project = projectsData[key];
+            if (!project) return;
+
+            document.getElementById("modalBadge").textContent = project.badge;
+            document.getElementById("modalTitle").textContent = project.title;
+            document.getElementById("modalBody").innerHTML = project.renderBody();
+            document.getElementById("modalFooter").innerHTML = `
+                <div class="flex flex-wrap gap-1.5">
+                    ${project.tech.map(t => `<span class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 font-mono text-[11px]">${t}</span>`).join('')}
+                </div>
+                <a href="${project.github}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition flex items-center gap-2 flex-shrink-0">
+                    <i class="fa-brands fa-github"></i> View Source on GitHub
+                </a>
+            `;
+            document.getElementById("projectModal").classList.remove("hidden");
+        }
+
+        function closeProjectModal() {
+            document.getElementById("projectModal").classList.add("hidden");
+        }
+
+        function openLightbox(index) {
+            currentSlideIndex = index;
+            updateLightboxContent();
+            document.getElementById("lightboxModal").classList.remove("hidden");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightboxModal").classList.add("hidden");
+        }
+
+        function navigateLightbox(step) {
+            currentSlideIndex = (currentSlideIndex + step + waslScreens.length) % waslScreens.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const item = waslScreens[currentSlideIndex];
+            document.getElementById("lightboxImg").src = "assets/" + item.file;
+            document.getElementById("lightboxCaption").textContent = `${item.title} (${currentSlideIndex + 1} / ${waslScreens.length})`;
+        }
+
+        document.addEventListener("keydown", (e) => {
+            const lightbox = document.getElementById("lightboxModal");
+            const projModal = document.getElementById("projectModal");
+            if (!lightbox.classList.contains("hidden")) {
+                if (e.key === "Escape") closeLightbox();
+                if (e.key === "ArrowRight") navigateLightbox(1);
+                if (e.key === "ArrowLeft") navigateLightbox(-1);
+            } else if (!projModal.classList.contains("hidden") && e.key === "Escape") {
+                closeProjectModal();
+            }
+        });
+
+        function copyEmail() {
+            const email = "ah3362676@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                const emailText = document.getElementById("emailText");
+                emailText.textContent = "Copied!";
+                emailText.classList.add("text-emerald-400");
+                setTimeout(() => {
+                    emailText.textContent = email;
+                    emailText.classList.remove("text-emerald-400");
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
